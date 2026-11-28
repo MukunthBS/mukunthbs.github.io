@@ -1,91 +1,73 @@
 import React from "react";
 import "../styles/Works.css";
 
-const Works = () => {
-  const projects = [
-    {
-      title:
-        "Cards on the Table: Secure Card Games without a Trusted Party using ZK-Proofs",
-      description: [
-        "Privacy-preserving card game using zero-knowledge proofs for fair play without trusted parties.",
-      ],
-      tech: ["JavaScript", "snarkjs", "Circom", "ZK-Proofs"],
-      github: "https://github.com/maadscientist/ZK_blackjack",
-    },
-    {
-      title: "GPU Pipeline and Rendering Techniques",
-      description: [
-        "Advanced 3D rendering implementation with OpenGL featuring modern graphics techniques.",
-      ],
-      tech: ["OpenGL", "GLSL", "C++"],
-      github: "https://github.com/MukunthBS/Interactive-Computer-Graphics",
-    },
-    {
-      title: "'Moe' - A Custom Programming Language Interpreter",
-      description: [
-        "Racket-based interpreter supporting core programming features with comprehensive testing.",
-      ],
-      tech: ["Racket", "Testing"],
-      github: "https://github.com/MukunthBS/moe",
-    },
-    {
-      title:
-        "Named Entity Recognition and Sentiment Analysis using BERT encodings on Tamil Language",
-      description: [
-        "NLP system for Tamil language with high-accuracy entity recognition and sentiment analysis.",
-      ],
-      tech: ["Python", "BERT", "React", "NLP"],
-    },
-    {
-      title: "Neural Style Transfer Software",
-      description: [
-        "Interactive image style transfer tool using VGG19 with customizable parameters.",
-      ],
-      tech: ["Python", "VGG19", "Tkinter"],
-      github: "https://github.com/MukunthBS/Neural-Style-Transfer-GUI",
-    },
-  ];
+const projects = [
+  {
+    title: "Cards on the Table",
+    subtitle: "Secure card games without a trusted party",
+    summary:
+      "A client-server card game where shuffling and masking are verified with zero-knowledge proofs, so nobody, not even the server, can cheat or peek at the deck.",
+    tech: ["Circom", "snarkjs", "JavaScript"],
+    github: "https://github.com/maadscientist/ZK_blackjack",
+  },
+  {
+    title: "GPU Pipeline",
+    subtitle: "Rendering techniques in OpenGL",
+    summary:
+      "3D scenes built up from the pipeline: tessellation, deferred shading and shadow mapping, written in GLSL.",
+    tech: ["OpenGL", "GLSL", "C++"],
+    github: "https://github.com/MukunthBS/Interactive-Computer-Graphics",
+  },
+  {
+    title: "Moe",
+    subtitle: "A small programming language",
+    summary:
+      "An interpreter written in Racket with integers, closures, lists, arithmetic and conditionals, backed by full test coverage.",
+    tech: ["Racket"],
+    github: "https://github.com/MukunthBS/moe",
+  },
+  {
+    title: "Tamil NER & Sentiment",
+    subtitle: "NLP for a low-resource language",
+    summary:
+      "Annotated Tamil datasets and encoded them with MuRIL (BERT) embeddings for entity recognition and sentiment analysis, with a React front end for trying the models.",
+    tech: ["Python", "React"],
+  },
+];
 
+const Works = () => {
   return (
     <div className="works-container">
-      <div className="works-content">
-        <div className="projects-grid">
-          {projects.map((project, index) => (
-            <div key={index} className="project-card">
-              <div className="project-card-inner">
-                <div className="project-card-front">
-                  <div className="project-card-content">
-                    <h3>{project.title}</h3>
-                    <div className="project-description">
-                      {project.description.map((desc, i) => (
-                        <p key={i} dangerouslySetInnerHTML={{ __html: desc }} />
-                      ))}
-                    </div>
-                    <div className="project-tech">
-                      {project.tech.map((tech, i) => (
-                        <span key={i} className="tech-tag">
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                  {project.github && (
-                    <a
-                      href={project.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="project-link-bottom"
-                    >
-                      <i className="fab fa-github"></i>
-                      View Code
-                    </a>
-                  )}
-                </div>
+      <ol className="works-index">
+        {projects.map((project) => (
+          <li key={project.title} className="work">
+            <div className="work-body">
+              <div className="work-heading">
+                <h3>{project.title}</h3>
+                <span className="work-subtitle">{project.subtitle}</span>
+              </div>
+              <p className="work-summary">{project.summary}</p>
+              <div className="work-meta">
+                <span className="work-tech">
+                  {project.tech.map((t) => (
+                    <span key={t}>{t}</span>
+                  ))}
+                </span>
+                {project.github && (
+                  <a
+                    href={project.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="work-link"
+                  >
+                    <i className="fab fa-github"></i> code
+                  </a>
+                )}
               </div>
             </div>
-          ))}
-        </div>
-      </div>
+          </li>
+        ))}
+      </ol>
     </div>
   );
 };

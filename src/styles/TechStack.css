@@ -1,218 +1,52 @@
-.tech-container {
-  padding: 2rem;
-  color: white;
-}
-
-.tech-content {
-  max-width: 1200px;
-  margin: 0 auto;
+/* what-i-use: verb (secondary) in the shared left column, tools (body) beside it. */
+.tech-list {
+  margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: var(--space-m);
 }
 
-.tech-section {
-  background-color: rgba(41, 41, 41, 0.25);
-  border-radius: 16px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  padding: 2rem;
-  backdrop-filter: blur(10px);
-  position: relative;
-  overflow: hidden;
-  transition: all 300ms ease-in-out;
+.tech-row {
+  display: grid;
+  grid-template-columns: var(--label-col) 1fr;
+  gap: var(--col-gap);
+  align-items: baseline;
 }
 
-.tech-section::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0.05) 0%,
-    rgba(255, 255, 255, 0) 100%
-  );
-  opacity: 0;
-  transition: opacity 300ms ease-in-out;
-}
-
-.tech-section:hover::before {
-  opacity: 1;
-}
-
-.tech-section:hover {
-  border-color: rgba(255, 255, 255, 0.15);
-}
-
-.section-header {
-  margin-bottom: 1.5rem;
-  position: relative;
-  z-index: 1;
-}
-
-.section-header h3 {
-  font-family: "Josefin Sans", sans-serif;
+.tech-row dt {
+  font-family: var(--font);
+  font-style: italic;
   font-weight: 300;
-  font-size: 1.4rem;
-  color: rgba(255, 255, 255, 0.9);
+  font-size: var(--fs-body);
+  color: var(--text-muted);
+  transition: color var(--dur) ease-in-out;
+}
+
+.tech-row:hover dt {
+  color: var(--text);
+}
+
+.tech-row dd {
   margin: 0;
-  padding-bottom: 0.75rem;
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-}
-
-.section-header h3::after {
-  content: "";
-  width: 40px;
-  height: 1px;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 255, 255, 0.3),
-    transparent
-  );
-  transition: all 300ms ease-in-out;
-}
-
-.tech-section:hover .section-header h3::after {
-  width: 60px;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 255, 255, 0.5),
-    transparent
-  );
-}
-
-.tech-cloud {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  position: relative;
-  z-index: 1;
-}
-
-.tech-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  padding: 0.5rem 1rem;
-  background-color: rgba(255, 255, 255, 0.05);
-  border-radius: 20px;
-  border: 1px solid transparent;
-  transition: all 300ms ease-in-out;
-  position: relative;
-  cursor: default;
-}
-
-.tech-badge::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0.08) 0%,
-    rgba(255, 255, 255, 0.02) 100%
-  );
-  opacity: 0;
-  transition: opacity 300ms ease-in-out;
-  border-radius: 20px;
-  pointer-events: none;
-}
-
-.tech-badge:hover::before {
-  opacity: 1;
-}
-
-.tech-badge:hover {
-  background-color: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.2);
-}
-
-.tech-badge-icon {
-  width: 24px;
-  height: 24px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  position: relative;
-  z-index: 1;
-}
-
-.tech-badge-icon i {
-  font-size: 0.95rem;
-  color: rgba(255, 255, 255, 0.8);
-  transition: all 300ms ease-in-out;
-}
-
-.tech-badge:hover .tech-badge-icon i {
-  color: rgba(255, 255, 255, 1);
-}
-
-.tech-badge-name {
-  font-family: "Josefin Sans", sans-serif;
+  font-family: var(--font);
   font-weight: 300;
-  font-size: 0.85rem;
-  color: rgba(255, 255, 255, 0.8);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+}
+
+.tech-item {
+  color: var(--text-strong);
   white-space: nowrap;
-  position: relative;
-  z-index: 1;
-  transition: all 300ms ease-in-out;
 }
 
-.tech-badge:hover .tech-badge-name {
-  color: rgba(255, 255, 255, 1);
-}
-
-/* Font Awesome specific styles */
-.fab,
-.fas {
-  font-family: "Font Awesome 5 Brands", "Font Awesome 5 Free";
+.tech-sep {
+  color: var(--text-faint);
+  white-space: pre;
 }
 
 @media (max-width: 768px) {
-  .tech-container {
-    padding: 1rem;
-  }
-
-  .tech-content {
-    gap: 1rem;
-  }
-
-  .tech-section {
-    padding: 1.5rem;
-  }
-
-  .section-header h3 {
-    font-size: 1.2rem;
-  }
-
-  .tech-cloud {
-    gap: 0.6rem;
-  }
-
-  .tech-badge {
-    padding: 0.4rem 0.875rem;
-  }
-
-  .tech-badge-icon {
-    width: 22px;
-    height: 22px;
-  }
-
-  .tech-badge-icon i {
-    font-size: 0.85rem;
-  }
-
-  .tech-badge-name {
-    font-size: 0.8rem;
+  .tech-row {
+    grid-template-columns: 1fr;
+    gap: 0.15rem;
   }
 }

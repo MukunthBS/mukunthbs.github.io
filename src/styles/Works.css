@@ -1,246 +1,119 @@
-.works-container {
-  padding: 2rem;
-  padding-top: 2rem;
-  color: white;
-}
-
-.works-content {
-  max-width: 1200px;
-  margin: 0 auto;
-}
-
-.works-content h2 {
-  font-size: 2.5rem;
-  margin-bottom: 3rem;
-  text-align: center;
-  font-family: "Josefin Sans", sans-serif;
-  font-weight: 300;
-  color: #ffffff;
-}
-
-.projects-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 1.5rem;
-}
-
-.project-card {
-  position: relative;
-  background-color: rgba(41, 41, 41, 0.25);
-  border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  padding: 1.25rem;
-  transition: all 300ms ease-in-out;
-  overflow: hidden;
-  backdrop-filter: blur(10px);
-}
-
-.project-card-inner {
+/* what-i-built: a list of projects. Each project:
+   name (lead) + subtitle (secondary) -> summary (body) -> tags (small) + code link */
+.works-index {
+  list-style: none;
+  margin: 0;
+  padding: 0;
   display: flex;
   flex-direction: column;
-  height: 100%;
+  gap: var(--space-l);
 }
 
-.project-card-front {
+.work-heading {
   display: flex;
-  flex-direction: column;
-  height: 100%;
-  position: relative;
-  min-height: 0;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.25rem var(--space-s);
 }
 
-.project-card-content {
-  flex: 1;
-  min-height: 0;
-  overflow: hidden;
+.work-heading h3 {
+  margin: 0;
+  font-family: var(--font);
+  font-weight: 300;
+  font-size: var(--fs-lead);
+  line-height: var(--lh-lead);
+  color: var(--text-strong);
+}
+
+.work-subtitle {
+  font-family: var(--font);
+  font-style: italic;
+  font-weight: 300;
+  font-size: var(--fs-body);
+  line-height: var(--lh-secondary);
+  color: var(--text-muted);
+}
+
+.work-summary {
+  max-width: 64ch;
+  margin: var(--space-s) 0 0 0;
+  font-family: var(--font);
+  font-weight: 300;
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--text);
+}
+
+.work-meta {
+  margin-top: var(--space-s);
   display: flex;
-  flex-direction: column;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--space-xs) var(--space-l);
 }
 
-.project-card::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(
-    45deg,
-    rgba(255, 255, 255, 0.03) 0%,
-    rgba(255, 255, 255, 0) 100%
-  );
-  opacity: 0;
-  transition: opacity 300ms ease-in-out;
-}
-
-.project-card:hover {
-  border-color: rgba(255, 255, 255, 0.2);
-}
-
-.project-card h3,
-.project-description {
-  transition: all 300ms ease-in-out;
-}
-
-.project-card:hover h3 {
-  color: white;
-}
-
-.project-card:hover .project-description {
-  color: white;
-}
-
-.project-card:hover::before {
-  opacity: 1;
-}
-
-.project-card:hover .project-link-bottom {
-  opacity: 1;
-}
-
-.project-card h3 {
-  color: #eee;
-  font-size: 1.2rem;
-  margin-bottom: 0.75rem;
-  font-family: "Josefin Sans", sans-serif;
-  font-weight: 300;
-  line-height: 1.4;
-  flex-shrink: 0;
-}
-
-.project-description {
-  color: rgba(255, 255, 255, 0.7);
-  font-family: "Josefin Sans", sans-serif;
-  font-weight: 300;
-  font-size: 0.95rem;
-  line-height: 1.5;
-  margin-bottom: 1rem;
-  flex-shrink: 0;
-}
-
-.project-tech {
+/* Tech names are separated by space alone: uppercase + letter-spacing keeps
+   each name distinct without dots or rules. */
+.work-tech {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-bottom: 0;
-  flex-shrink: 0;
+  gap: var(--space-xs) var(--space-m);
 }
 
-.tech-tag {
-  background-color: rgba(255, 255, 255, 0.05);
-  color: rgba(255, 255, 255, 0.7);
-  padding: 0.2rem 0.6rem;
-  border-radius: 12px;
-  font-size: 0.8rem;
-  font-family: "Josefin Sans", sans-serif;
+.work-tech span {
+  font-family: var(--font);
   font-weight: 300;
-  transition: all 200ms ease-in-out;
+  font-size: var(--fs-small);
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--text-muted);
 }
 
-.tech-tag:hover {
-  background-color: rgba(255, 255, 255, 0.1);
-  color: rgba(255, 255, 255, 0.9);
-}
-
-.project-links {
-  display: flex;
-  gap: 0.75rem;
-  opacity: 0;
-  transition: all 300ms ease-in-out;
-}
-
-.project-card:hover .project-links {
-  opacity: 1;
-}
-
-.project-link {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  color: rgba(255, 255, 255, 0.7);
-  text-decoration: none;
-  font-family: "Josefin Sans", sans-serif;
+/* "code" uses the same look as the contact links (.links-item). */
+.work-link {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-xs);
+  font-family: var(--font);
   font-weight: 300;
-  font-size: 0.85rem;
-  padding: 0.5rem 0.75rem;
-  border-radius: 6px;
-  background-color: rgba(255, 255, 255, 0.05);
-  transition: all 200ms ease-in-out;
+  font-size: var(--fs-body);
+  letter-spacing: 0.5px;
+  color: var(--text-muted) !important;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  white-space: nowrap;
+  transition: color var(--dur) ease-in-out,
+    text-decoration-color var(--dur) ease-in-out;
 }
 
-.project-link:hover {
-  background-color: rgba(255, 255, 255, 0.1);
-  color: rgba(255, 255, 255, 0.9);
+.work-link i {
+  font-size: 0.85em;
+  color: var(--text-faint);
+  transition: color var(--dur) ease-in-out;
 }
 
-.project-link i {
-  font-size: 0.9rem;
+.work-link:hover {
+  color: var(--text-strong) !important;
+  text-decoration-color: var(--underline);
 }
 
-.project-link-bottom {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  color: rgba(255, 255, 255, 0.7);
-  text-decoration: none;
-  font-family: "Josefin Sans", sans-serif;
-  font-weight: 300;
-  font-size: 0.9rem;
-  padding: 0.5rem 0.75rem;
-  border-radius: 6px;
-  background-color: rgba(255, 255, 255, 0.05);
-  border: 1px solid transparent;
-  transition: all 300ms ease-in-out;
-  margin-top: 1.5rem;
-  align-self: flex-start;
-  width: fit-content;
-  flex-shrink: 0;
-  opacity: 0;
+.work-link:hover i {
+  color: var(--text);
 }
 
-.project-link-bottom:hover {
-  background-color: rgba(255, 255, 255, 0.1);
-  color: rgba(255, 255, 255, 0.9);
-  border-color: rgba(255, 255, 255, 0.2);
-}
-
-.project-link-bottom i {
-  font-size: 0.9rem;
-}
-
+/* Phones: name and subtitle on their own lines, with room between them. */
 @media (max-width: 768px) {
-  .works-container {
-    padding: 1rem;
+  .work-heading {
+    flex-direction: column;
+    gap: 0.35rem;
   }
 
-  .works-content h2 {
-    font-size: 2rem;
-  }
-
-  .projects-grid {
-    grid-template-columns: 1fr;
-    gap: 1rem;
-  }
-
-  .project-card {
-    padding: 1rem;
-  }
-
-  .project-card h3 {
-    font-size: 1.1rem;
-  }
-
-  .project-description {
-    font-size: 0.9rem;
-  }
-
-  .project-links {
-    opacity: 1;
-    transform: none;
-  }
-
-  .project-link-bottom {
-    opacity: 1;
-    transform: none;
+  /* Tags and the code link always stack, so every project ends the same way. */
+  .work-meta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-s);
   }
 }
