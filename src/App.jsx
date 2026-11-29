@@ -91,16 +91,6 @@ function App() {
     bar.scrollTo({ left: target, behavior: "smooth" });
   }, [activeId]);
 
-  const navLinks = (className) =>
-    navIds.map((id) => (
-      <a
-        key={id}
-        href={`#${id}`}
-        className={`${className} ${activeId === id ? "active" : ""}`}
-      >
-        {id}
-      </a>
-    ));
 
   return (
     <>
@@ -109,17 +99,21 @@ function App() {
           Mukunth Balaramachandran Srinivasan
         </a>
         <nav className="top-bar-nav" aria-label="Sections">
-          {navLinks("top-bar-link")}
+          {navIds.map((id) => (
+            <a
+              key={id}
+              href={`#${id}`}
+              className={`top-bar-link ${activeId === id ? "active" : ""}`}
+            >
+              {id}
+            </a>
+          ))}
         </nav>
       </header>
 
       <header className="hero" id="top" ref={heroRef}>
         <div className="hero-inner">
           <h1 className="name">Mukunth Balaramachandran Srinivasan</h1>
-          <div className="tagline">University of Utah</div>
-          <nav className="nav" aria-label="Sections">
-            {navLinks("nav-link")}
-          </nav>
         </div>
         <a href="#who-i-am" className="scroll-hint" aria-label="Scroll down">
           <i className="fa-solid fa-chevron-down"></i>

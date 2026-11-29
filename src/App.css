@@ -133,7 +133,7 @@ a:active {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 0 1rem 7rem;
+  padding: 0 1rem;
   box-sizing: border-box;
 }
 
@@ -155,44 +155,6 @@ a:active {
   font-family: "Cardo", serif;
   letter-spacing: 2px;
   text-align: center;
-}
-
-.tagline {
-  margin-top: 1rem;
-  color: rgba(255, 255, 255, 0.85);
-  font-family: "Josefin Sans", sans-serif;
-  font-weight: 300;
-  font-size: 1.25rem;
-  letter-spacing: 0.5px;
-  text-align: center;
-}
-
-.nav {
-  margin-top: 4.5rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.nav-link {
-  font-family: "Josefin Sans", sans-serif;
-  font-weight: 100;
-  font-size: 2rem;
-  color: rgba(255, 255, 255, 0.85) !important;
-  /* Underline is always there but transparent, so it can fade in on hover. */
-  text-decoration: underline;
-  text-decoration-color: transparent;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.25em;
-  transition: color 250ms ease-in-out, text-decoration-color 250ms ease-in-out,
-    text-underline-offset 400ms ease-in-out;
-}
-
-.nav-link:hover {
-  color: #ffffff !important;
-  text-decoration-color: rgba(255, 255, 255, 0.4);
-  text-underline-offset: 0.18em;
 }
 
 .scroll-hint {
@@ -389,18 +351,6 @@ a:active {
 @media (max-width: 768px) {
   .name {
     font-size: 7.5vmin;
-  }
-
-  .tagline {
-    font-size: 1.05rem;
-  }
-
-  .nav {
-    margin-top: 3.5rem;
-  }
-
-  .nav-link {
-    font-size: 1.75rem;
   }
 
   /* Five links don't fit a phone's width: let the row scroll sideways. */
